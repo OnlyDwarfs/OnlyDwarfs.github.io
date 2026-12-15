@@ -778,7 +778,7 @@ function generateQuote(){
   p.addons.forEach(a=>{ email+=`• ${a.label}: ${fmt(a.amount)}\n`; });
   email+=`\nTotal: ${fmt(p.total)}\nTo confirm, we require a ${Math.round(p.depositPct*100)}% deposit of ${fmt(p.deposit)} upfront, with the remaining ${fmt(p.balance)} due before the performer arrives.\n\n`;
   if(notes) email+=`${notes}\n\n`;
-  email+=`Reply here and we'll get everything locked in!\n\nRyder Warbrick\nOnlyDwarfs Entertainment\nryderwarbrick@onlydwarfs.com`;
+  email+=`Reply here and we'll get everything locked in!\n\nRyder Warbrick\nOnlyDwarfs Entertainment\nryderwarbrick0@gmail.com`;
   document.getElementById('output-pricing').innerHTML=buildPricingHTML(p);
   document.getElementById('email-draft').textContent=email;
   document.getElementById('form-section').style.display='none';

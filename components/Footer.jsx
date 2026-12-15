@@ -26,7 +26,7 @@ const Footer = () => (
         <div className="od-footer-col">
           <div className="od-footer-heading">Follow</div>
           <a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <a href="mailto:bookings@onlydwarfs.com">Contact us</a>
+          <a href="mailto:ryderwarbrick0@gmail.com">Contact us</a>
         </div>
       </div>
 

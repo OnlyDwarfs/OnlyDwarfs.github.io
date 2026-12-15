@@ -88,7 +88,7 @@ const IntakeForm = () => {
           </div>
           <div className="od-intake-success-actions">
             <a href="index.html" className="od-btn-outline">Back to home</a>
-            <a href="mailto:bookings@onlydwarfs.com" className="od-btn-primary">Email the team</a>
+            <a href="mailto:ryderwarbrick0@gmail.com" className="od-btn-primary">Email the team</a>
           </div>
         </div>
       </div>
@@ -144,7 +144,7 @@ const IntakeForm = () => {
 
             <div className="od-intake-contact">
               <div className="od-intake-contact-lbl">Need to talk to a human?</div>
-              <a href="mailto:bookings@onlydwarfs.com" className="od-intake-contact-val">bookings@onlydwarfs.com</a>
+              <a href="mailto:ryderwarbrick0@gmail.com" className="od-intake-contact-val">ryderwarbrick0@gmail.com</a>
               <a href="tel:+17026092825" className="od-intake-contact-val">+1 (702) 609-2825</a>
             </div>
           </div>

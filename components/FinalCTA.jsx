@@ -15,12 +15,12 @@ const FinalCTA = () => (
         <a href="intake.html" className="od-btn-primary od-btn-lg">
           Request a quote →
         </a>
-        <a href="mailto:bookings@onlydwarfs.com" className="od-btn-outline od-btn-lg">
+        <a href="mailto:ryderwarbrick0@gmail.com" className="od-btn-outline od-btn-lg">
           Email the team
         </a>
       </div>
       <div className="od-final-meta">
-        <span>bookings@onlydwarfs.com</span>
+        <span>ryderwarbrick0@gmail.com</span>
         <span className="od-final-meta-dot" />
         <span>@onlydwarfs</span>
         <span className="od-final-meta-dot" />
