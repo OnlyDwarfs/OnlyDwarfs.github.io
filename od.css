@@ -491,5 +491,9 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .ftr .mark img { height: 76px; }
 @media (max-width: 900px) { .hdr-in { height: 70px; } .logo img { height: 52px; } }
 /* Hero headline: the logo stands in for the words "only dwarfs" */
-.h1-logo { display: block; width: min(104%, 7.4em); height: auto; margin: -.2em 0 .08em -.12em; }
+.h1-stack { display: block; width: min(104%, 7.4em); margin-left: -.12em; }
+.h1-logo { display: block; width: 100%; height: auto; margin: -.2em 0 .08em; }
+/* Both lines centre on the logo's lettering (21.4% to 98.8% of the file's width), not on the hat */
+.h1-line { display: flex; justify-content: center; width: 77.4%; margin-left: 21.4%; white-space: nowrap; }
+@media (max-width: 900px) { .hero h1.h1-brand { font-size: clamp(36px, 11.6vw, 80px); } }
 @media (min-width: 901px) { .hero h1.h1-brand { font-size: clamp(46px, 6.3vw, 86px); } }
