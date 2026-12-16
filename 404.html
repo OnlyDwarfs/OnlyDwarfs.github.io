@@ -1,111 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page Not Found — OnlyDwarfs</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    background: #0A0B0D;
-    color: #ccc;
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .container {
-    text-align: center;
-    padding: 40px 24px;
-    max-width: 480px;
-  }
-
-  .big-num {
-    font-size: 120px;
-    font-weight: 900;
-    line-height: 1;
-    color: #00AFF0;
-    opacity: 0.15;
-    letter-spacing: -4px;
-    margin-bottom: -10px;
-    user-select: none;
-  }
-
-  .title {
-    font-size: 28px;
-    font-weight: 900;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-
-  .sub {
-    font-size: 14px;
-    color: #555;
-    line-height: 1.7;
-    margin-bottom: 36px;
-  }
-
-  .actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 11px 22px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    border: none;
-    font-family: inherit;
-    text-decoration: none;
-    transition: opacity 120ms;
-  }
-  .btn:hover { opacity: 0.85; }
-  .btn-blue { background: #00AFF0; color: #000; }
-  .btn-dark { background: #1a1a1a; border: 1px solid #2a2a2a; color: #888; }
-  .btn-dark:hover { border-color: #00AFF0; color: #00AFF0; opacity: 1; }
-
-  .logo {
-    margin-bottom: 32px;
-  }
-  .logo-text {
-    font-size: 13px;
-    font-weight: 800;
-    color: #00AFF0;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-
-  .divider {
-    width: 40px;
-    height: 2px;
-    background: #00AFF0;
-    opacity: 0.2;
-    margin: 0 auto 28px;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found | OnlyDwarfs</title>
+<link rel="canonical" href="https://onlydwarfs.com/404.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnlyDwarfs">
+<meta property="og:url" content="https://onlydwarfs.com/404.html">
+<meta property="og:title" content="Page Not Found | OnlyDwarfs">
+<meta property="og:description" content="Page Not Found | OnlyDwarfs">
+<meta property="og:image" content="https://onlydwarfs.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/od.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HWJJNWGG2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9HWJJNWGG2');</script>
 </head>
 <body>
-<div class="container">
-  <div class="logo">
-    <a href="index.html" class="logo-text">OnlyDwarfs</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="/index.html" aria-label="OnlyDwarfs home"><img src="/assets/OnlyDwarfsLOGOText.svg" alt="OnlyDwarfs" width="108" height="46"></a>
+    <nav class="nav" aria-label="Main"><a href="/services.html">Acts</a><a href="/packages.html">Packages</a><a href="/roster.html">Roster</a><a href="/faq.html">FAQ</a><a href="/divas.html" class="nav-divas">DwarfDivas</a></nav>
+    <a class="btn sm" href="/intake.html">Book now</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
-  <div class="big-num">404</div>
-  <h1 class="title">Page not found</h1>
-  <div class="divider"></div>
-  <p class="sub">The page you're looking for doesn't exist or has been moved.<br>Head back and we'll get you sorted.</p>
-  <div class="actions">
-    <a href="index.html" class="btn btn-blue">← Back to Home</a>
-    <a href="intake.html" class="btn btn-dark">Book a Performance</a>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/services.html">Acts</a><a href="/packages.html">Packages</a><a href="/roster.html">Roster</a><a href="/faq.html">FAQ</a><a href="/divas.html">DwarfDivas</a>
+    <a class="sub" href="/talent.html">Performers: join the roster</a>
+    <a class="sub" href="/client.html">Client portal</a>
+    <a class="sub" href="/performer-login.html">Performer login</a>
   </div>
-</div>
+</header>
+<main id="main">
+<section class="nf">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">404</div>
+    <h1 style="font-size:clamp(40px,6vw,80px);margin-top:18px">That page isn't here.</h1>
+    <p class="lede" style="margin-top:14px">The link is old or mistyped. Everything you need is one tap away.</p>
+    <div class="btn-row" style="margin-top:26px"><a class="btn" href="/intake.html">Book a performer</a><a class="btn ghost" href="/">Back to home</a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="mark">
+        <img src="/assets/OnlyDwarfsLOGOText.svg" alt="OnlyDwarfs" width="104" height="44" loading="lazy">
+        <p>Dwarf entertainment and talent booking. Based in Las Vegas, booked nationwide.</p>
+      </div>
+      <div><h4>Book</h4><ul>
+        <li><a href="/intake.html">Book a performer</a></li>
+        <li><a href="/packages.html">Packages and prices</a></li>
+        <li><a href="/services.html">All acts</a></li>
+        <li><a href="/roster.html">Full roster</a></li>
+        <li><a href="/divas.html">DwarfDivas show</a></li>
+      </ul></div>
+      <div><h4>Cities</h4><ul>
+        <li><a href="/las-vegas-dwarf-entertainment.html">Las Vegas</a></li>
+        <li><a href="/los-angeles-dwarf-entertainment.html">Los Angeles</a></li>
+        <li><a href="/miami-dwarf-entertainment.html">Miami</a></li>
+        <li><a href="/nashville-dwarf-entertainment.html">Nashville</a></li>
+        <li><a href="/new-york-dwarf-entertainment.html">New York</a></li>
+        <li><a href="/scottsdale-dwarf-entertainment.html">Scottsdale</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/client.html">Client portal</a></li>
+        <li><a href="/talent.html">Apply to the roster</a></li>
+        <li><a href="/performer-login.html">Performer login</a></li>
+        <li><a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="mailto:ryderwarbrick0@gmail.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 OnlyDwarfs Entertainment LLC, Las Vegas, NV</span>
+      <span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/hub.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+<div class="dock"><a class="btn" href="/intake.html">Book a performer</a><a class="btn ghost" href="tel:+17026092825">Call</a></div>
+<script src="/od.js?v=1"></script>
 </body>
 </html>

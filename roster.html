@@ -1,321 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Roster — OnlyDwarfs Entertainment</title>
-  <meta name="description" content="Browse the OnlyDwarfs talent roster. Professional dwarf entertainers available for bachelor parties, Vegas nightlife, corporate events, and more.">
-  <link rel="stylesheet" href="site.css?v=4">
-  <link rel="stylesheet" href="colors_and_type.css">
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-  <style>
-    .roster-hero {
-      padding: 120px 40px 64px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .roster-hero-tag {
-      font-size: 11px; font-weight: 800;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--od-blue);
-      margin-bottom: 16px;
-    }
-    .roster-hero-title {
-      font-size: clamp(48px, 7vw, 96px);
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      color: var(--od-fg);
-      margin-bottom: 24px;
-    }
-    .roster-hero-sub {
-      font-size: 17px;
-      color: var(--od-fg-2);
-      max-width: 520px;
-      line-height: 1.65;
-      margin-bottom: 40px;
-    }
-    .roster-filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 0 40px;
-      max-width: 1200px;
-      margin: 0 auto 48px;
-    }
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--od-border-2);
-      color: var(--od-fg-3);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 13px; font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 140ms var(--od-ease);
-    }
-    .filter-btn:hover, .filter-btn.active {
-      border-color: var(--od-blue-border);
-      color: var(--od-fg);
-      background: var(--od-blue-dim);
-    }
-    .roster-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      padding: 0 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .talent-card {
-      display: block; color: inherit; text-decoration: none; /* whole card links to the booking form */
-      background: var(--od-bg-2);
-      border: 1px solid var(--od-border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 200ms var(--od-ease);
-    }
-    .talent-card:hover {
-      border-color: var(--od-blue-border);
-      transform: translateY(-4px);
-      box-shadow: var(--od-shadow-lg);
-    }
-    .talent-photo {
-      width: 100%;
-      aspect-ratio: 3/4;
-      background: linear-gradient(160deg, var(--od-bg-3) 0%, #0d1b2a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      color: var(--od-fg-4);
-      position: relative;
-    }
-    .talent-photo img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .talent-avail {
-      position: absolute;
-      top: 12px; right: 12px;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .avail-open {
-      background: rgba(0,220,130,0.15);
-      border: 1px solid rgba(0,220,130,0.3);
-      color: #00dc82;
-    }
-    .avail-booked {
-      background: rgba(255,45,120,0.12);
-      border: 1px solid rgba(255,45,120,0.25);
-      color: var(--od-pink, #ff2d78);
-    }
-    .talent-info {
-      padding: 20px;
-    }
-    .talent-name {
-      font-size: 17px; font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--od-fg);
-      margin-bottom: 4px;
-    }
-    .talent-spec {
-      font-size: 13px;
-      color: var(--od-fg-3);
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-    .talent-tags {
-      display: flex; gap: 6px; flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .talent-tag {
-      font-size: 11px; font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--od-blue-dim);
-      border: 1px solid var(--od-blue-border);
-      color: var(--od-blue);
-    }
-    .talent-book-btn {
-      display: block;
-      text-align: center;
-      padding: 10px;
-      background: var(--od-blue);
-      color: #000;
-      font-size: 13px; font-weight: 800;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: opacity 140ms;
-    }
-    .talent-book-btn:hover { opacity: 0.85; }
-    .talent-book-btn.booked {
-      background: var(--od-bg-3);
-      color: var(--od-fg-4);
-      pointer-events: none;
-    }
-    .roster-cta {
-      text-align: center;
-      padding: 96px 40px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .roster-cta h2 {
-      font-size: clamp(36px, 5vw, 56px);
-      font-weight: 900;
-      letter-spacing: -0.035em;
-      line-height: 1.0;
-      margin-bottom: 16px;
-    }
-    .roster-cta p {
-      font-size: 16px;
-      color: var(--od-fg-2);
-      line-height: 1.65;
-      margin-bottom: 32px;
-    }
-    .loading-state {
-      grid-column: 1/-1;
-      text-align: center;
-      padding: 80px 0;
-      color: var(--od-fg-3);
-      font-size: 14px;
-    }
-    @media (max-width: 768px) {
-      .roster-hero { padding: 100px 20px 48px; }
-      .roster-filters { padding: 0 20px; }
-      .roster-grid { padding: 0 20px; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .talent-info { padding: 14px 12px; }
-      .talent-name { font-size: 15px; }
-      .talent-book-btn { padding: 10px 6px; font-size: 12px; }
-      .roster-cta { padding: 64px 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the Performers | OnlyDwarfs Talent Roster</title>
+<meta name="description" content="Browse the OnlyDwarfs roster of professional dwarf entertainers: dancers, characters, hosts and performers available for events across the US.">
+<link rel="canonical" href="https://onlydwarfs.com/roster.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnlyDwarfs">
+<meta property="og:url" content="https://onlydwarfs.com/roster.html">
+<meta property="og:title" content="Meet the Performers | OnlyDwarfs Talent Roster">
+<meta property="og:description" content="Browse the OnlyDwarfs roster of professional dwarf entertainers: dancers, characters, hosts and performers available for events across the US.">
+<meta property="og:image" content="https://onlydwarfs.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="od.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HWJJNWGG2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9HWJJNWGG2');</script>
 </head>
-<body class="od-page">
-
-<div id="nav-root"></div>
-
-<!-- HERO -->
-<section class="roster-hero">
-  <div class="roster-hero-tag">The Roster</div>
-  <h1 class="roster-hero-title">Meet the<br><span style="color:var(--od-blue)">talent.</span></h1>
-  <p class="roster-hero-sub">Every performer is vetted, insured, and trained for the room. Browse the roster and book directly — or tell us what you need and we'll match you.</p>
-  <a href="intake.html" class="od-btn od-btn-primary">Book a performer →</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html" aria-label="OnlyDwarfs home"><img src="assets/OnlyDwarfsLOGOText.svg" alt="OnlyDwarfs" width="108" height="46"></a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html" aria-current="page">Roster</a><a href="faq.html">FAQ</a><a href="divas.html" class="nav-divas">DwarfDivas</a></nav>
+    <a class="btn sm" href="intake.html">Book now</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html">DwarfDivas</a>
+    <a class="sub" href="talent.html">Performers: join the roster</a>
+    <a class="sub" href="client.html">Client portal</a>
+    <a class="sub" href="performer-login.html">Performer login</a>
+  </div>
+</header>
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <h1>Meet the talent.</h1>
+    <p class="lede">Every performer is vetted, insured, and trained for the room. <span data-count></span> Tap anyone to request them for your event.</p>
+  </div>
 </section>
 
-<!-- FILTERS -->
-<div class="roster-filters">
-  <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="Vegas">Vegas</button>
-  <button class="filter-btn" data-filter="Entertainment">Entertainment</button>
-  <button class="filter-btn" data-filter="Comedy">Comedy</button>
-  <button class="filter-btn" data-filter="Corporate">Corporate</button>
-  <button class="filter-btn" data-filter="Film">Film</button>
-  <button class="filter-btn" data-filter="Parties">Parties</button>
-</div>
-
-<!-- GRID -->
-<div class="roster-grid" id="roster-grid">
-  <div class="loading-state">Loading roster…</div>
-</div>
-
-<!-- CTA -->
-<section class="roster-cta">
-  <h2>Don't see<br>the right fit?</h2>
-  <p>Tell us about your event and we'll hand-match you with the right performer. Custom bookings, specialty acts, last-minute requests — we handle all of it.</p>
-  <a href="intake.html" class="od-btn od-btn-primary">Request a custom match →</a>
+<section>
+  <div class="wrap">
+    <div class="filters" data-filters></div>
+    <div class="cards" data-roster>
+      <a class="pcard" href="intake.html#performer-lil-miss-firefly"><div class="ph"><img src="assets/talent/web/crystal-lockhart.webp" alt="Lil Miss Firefly" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Lil Miss Firefly</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-choon-tan"><div class="ph"><img src="assets/talent/web/choon-tan.webp" alt="Choon Tan" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Choon Tan</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-bridget-the-midget"><div class="ph"><img src="assets/talent/web/cheryl-murphy.webp" alt="Bridget the Midget" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Bridget the Midget</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-felix-da-smurf"><div class="ph"><img src="assets/talent/web/felix-nyberg.webp" alt="Felix da Smurf" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Felix da Smurf</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-bulldogg-steven"><div class="ph"><img src="assets/talent/web/steven-marroquin.webp" alt="Bulldogg Steven" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Bulldogg Steven</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-lil-johnny"><div class="ph"><img src="assets/talent/web/jonathan-johnny.webp" alt="Lil Johnny" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Lil Johnny</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-zach-morris"><div class="ph"><img src="assets/talent/web/zach-morris.webp" alt="Zach Morris" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Zach Morris</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-mini-durango-king"><div class="ph"><img src="assets/talent/web/ezequiel-virgen.webp" alt="Mini Durango King" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Mini Durango King</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-lil-maria"><div class="ph"><img src="assets/talent/web/maria-virgen.webp" alt="Lil Maria" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Lil Maria</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-isaiah-vijil"><div class="ph"><img src="assets/talent/web/isaiah-vijil.webp" alt="Isaiah Vijil" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Isaiah Vijil</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-sadie-lynn"><div class="ph"><img src="assets/talent/web/mercedes-lynn.webp" alt="Sadie Lynn" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Sadie Lynn</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-benny-bacardi"><div class="ph"><img src="assets/talent/web/kenneth-beckner.webp" alt="Benny Bacardi" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Benny Bacardi</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-mc-teo"><div class="ph"><img src="assets/talent/web/tony-elliott.webp" alt="MC Teo" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">MC Teo</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-hotlanta-hannah"><div class="ph"><img src="assets/talent/web/hannah-taylor.webp" alt="Hotlanta Hannah" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Hotlanta Hannah</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-michael-massett"><div class="ph"><img src="assets/talent/web/michael-massett.webp" alt="Michael Massett" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Michael Massett</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-bad-boy-brian"><div class="ph"><img src="assets/talent/web/brian-thoe.webp" alt="Bad Boy Brian" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Bad Boy Brian</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-rowdy-ruff-rich"><div class="ph"><img src="assets/talent/web/richard-huizenga-rayos.webp" alt="Rowdy Ruff Rich" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Rowdy Ruff Rich</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-tiny-tania"><div class="ph"><img src="assets/talent/web/tania-barbosa.webp" alt="Tiny Tania" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Tiny Tania</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-leif-manson"><div class="ph"><img src="assets/talent/web/leif-manson.webp" alt="Leif Manson" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Leif Manson</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-gabriel-pimentel"><div class="ph"><img src="assets/talent/web/gabriel-pimentel.webp" alt="Gabriel Pimentel" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Gabriel Pimentel</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-little-star"><div class="ph"><img src="assets/talent/web/zuri-virgen.webp" alt="Little Star" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Little Star</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-pocket-rocket"><div class="ph"><img src="assets/talent/web/david-clarke.webp" alt="Pocket Rocket" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Pocket Rocket</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-magic-mike"><div class="ph"><img src="assets/talent/web/michael-kuhns.webp" alt="Magic Mike" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Magic Mike</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-scotty-g"><div class="ph"><img src="assets/talent/web/scott-seidman.webp" alt="Scotty G" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Scotty G</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-mighty-mike-murga"><div class="ph"><img src="assets/talent/web/michal-murga.webp" alt="Mighty Mike Murga" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Mighty Mike Murga</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-kat-the-midget"><div class="ph"><img src="assets/talent/web/kathleen-hoffman.webp" alt="Kat the Midget" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Kat the Midget</div><div class="req">Request this performer</div></a><a class="pcard" href="intake.html#performer-pint-size-pablo"><div class="ph"><img src="assets/talent/web/pablo-aguiar.webp" alt="Pint Size Pablo" width="600" height="750" loading="lazy" decoding="async"></div><div class="nm">Pint Size Pablo</div><div class="req">Request this performer</div></a>
+    </div>
+    <p class="note" style="margin-top:36px">Our full roster is bigger than what's shown here. Tell us your event and we'll match you with the right talent.</p>
+  </div>
 </section>
 
-<div id="footer-root"></div>
-
-<script type="text/babel" src="components/Nav.jsx?v=6"></script>
-<script type="text/babel" src="components/Footer.jsx?v=7"></script>
-<script type="text/babel">
-  ReactDOM.createRoot(document.getElementById('nav-root')).render(<Nav />);
-  ReactDOM.createRoot(document.getElementById('footer-root')).render(<Footer />);
-</script>
-
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Tell us your event. We'll handle the rest.</h2>
+    <p>Send the date, the city and the crowd. A real booking agent replies within 24 hours to lock down the details.</p>
+    <div class="btn-row"><a class="btn dark" href="intake.html">Book a performer</a><a class="btn dark-ghost" href="packages.html">See packages</a></div>
+    <div class="contacts">
+      <a href="tel:+17026092825"><span>Call</span><b>(702) 609-2825</b></a>
+      <a href="sms:+17026092825"><span>Text</span><b>(702) 609-2825</b></a>
+      <a href="mailto:ryderwarbrick0@gmail.com"><span>Email</span><b>ryderwarbrick0@gmail.com</b></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="mark">
+        <img src="assets/OnlyDwarfsLOGOText.svg" alt="OnlyDwarfs" width="104" height="44" loading="lazy">
+        <p>Dwarf entertainment and talent booking. Based in Las Vegas, booked nationwide.</p>
+      </div>
+      <div><h4>Book</h4><ul>
+        <li><a href="intake.html">Book a performer</a></li>
+        <li><a href="packages.html">Packages and prices</a></li>
+        <li><a href="services.html">All acts</a></li>
+        <li><a href="roster.html">Full roster</a></li>
+        <li><a href="divas.html">DwarfDivas show</a></li>
+      </ul></div>
+      <div><h4>Cities</h4><ul>
+        <li><a href="las-vegas-dwarf-entertainment.html">Las Vegas</a></li>
+        <li><a href="los-angeles-dwarf-entertainment.html">Los Angeles</a></li>
+        <li><a href="miami-dwarf-entertainment.html">Miami</a></li>
+        <li><a href="nashville-dwarf-entertainment.html">Nashville</a></li>
+        <li><a href="new-york-dwarf-entertainment.html">New York</a></li>
+        <li><a href="scottsdale-dwarf-entertainment.html">Scottsdale</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="client.html">Client portal</a></li>
+        <li><a href="talent.html">Apply to the roster</a></li>
+        <li><a href="performer-login.html">Performer login</a></li>
+        <li><a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="mailto:ryderwarbrick0@gmail.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 OnlyDwarfs Entertainment LLC, Las Vegas, NV</span>
+      <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="hub.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+<div class="dock"><a class="btn" href="intake.html">Book a performer</a><a class="btn ghost" href="tel:+17026092825">Call</a></div>
 <script src="assets/talent-photos.js?v=1"></script>
-<script>
-const TALENT_URL = 'https://script.google.com/macros/s/AKfycbwEo1SmfVmXy8WCopvrbmgh3Rmea-2jVTE4VRxfLoj58PuwW3nsaVEroIZuCNJzmC0Jdw/exec?action=getTalent';
-
-const PLACEHOLDERS = [
-  { name: 'The Roster',    spec: 'Performer profiles dropping soon',  tags: ['Vegas','Entertainment'], avail: 'Open' },
-  { name: 'Comedy Act',    spec: 'Stand-up & improv headliner',       tags: ['Comedy','Events'],       avail: 'Open' },
-  { name: 'Party MC',      spec: 'Host energy + crowd work',          tags: ['Parties','Vegas'],       avail: 'Booked' },
-  { name: 'Film Talent',   spec: 'SAG-eligible, set-ready',           tags: ['Film','TV'],             avail: 'Open' },
-  { name: 'Corporate Act', spec: 'Brand-safe & audience-trained',     tags: ['Corporate','Worldwide'], avail: 'Open' },
-  { name: 'Themed',        spec: 'Character work & costumes',         tags: ['Themed','Custom'],       avail: 'Open' },
-];
-
-let allTalent = [];
-let activeFilter = 'all';
-
-function cardHTML(t) {
-  const avail = t.avail || t.availability || 'Open';
-  const tags  = Array.isArray(t.tags) ? t.tags : (t.tags || '').split(',').map(s => s.trim()).filter(Boolean);
-  const localPhoto = (typeof localStorage !== 'undefined') && localStorage.getItem('od_roster_photo_' + t.id);
-  const photoSrc = localPhoto || t.photo || (window.odTalentPhoto && window.odTalentPhoto(t.name));
-  const photo = photoSrc
-    ? `<img src="${photoSrc}" alt="${t.name}" loading="lazy">`
-    : `<span>🎭</span>`;
-  return `
-    <a href="intake.html" class="talent-card" data-tags="${tags.join(',')}">
-      <div class="talent-photo">
-        ${photo}
-      </div>
-      <div class="talent-info">
-        <div class="talent-name">${t.name}</div>
-        <div class="talent-spec">${t.spec || t.specialty || ''}</div>
-        <div class="talent-tags">${tags.map(tag => `<span class="talent-tag">${tag}</span>`).join('')}</div>
-        <span class="talent-book-btn ${avail !== 'Open' ? 'booked' : ''}">${avail === 'Open' ? 'Book this performer →' : 'Currently booked'}</span>
-      </div>
-    </a>`;
-}
-
-function renderGrid(talent) {
-  const grid = document.getElementById('roster-grid');
-  const filtered = activeFilter === 'all'
-    ? talent
-    : talent.filter(t => {
-        const tags = Array.isArray(t.tags) ? t.tags : (t.tags || '').split(',').map(s => s.trim());
-        return tags.some(tag => tag.toLowerCase() === activeFilter.toLowerCase());
-      });
-  grid.innerHTML = filtered.length
-    ? filtered.map(cardHTML).join('')
-    : `<div class="loading-state">No performers in this category yet — <a href="intake.html" style="color:var(--od-blue)">request a custom match</a>.</div>`;
-}
-
-// Filters
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter = btn.dataset.filter;
-    renderGrid(allTalent);
-  });
-});
-
-// Fetch
-fetch(TALENT_URL)
-  .then(r => r.json())
-  .then(data => {
-    allTalent = (data.talent && data.talent.length) ? data.talent : PLACEHOLDERS;
-    // Performers with a photo first, then the rest in sheet order
-    const hasPhoto = t => !!(t.photo || (window.odTalentPhoto && window.odTalentPhoto(t.name)));
-    allTalent = allTalent.filter(hasPhoto).concat(allTalent.filter(t => !hasPhoto(t)));
-    renderGrid(allTalent);
-  })
-  .catch(() => {
-    allTalent = PLACEHOLDERS;
-    renderGrid(allTalent);
-  });
-</script>
+<script src="od.js?v=1"></script>
 </body>
 </html>
