@@ -244,4 +244,55 @@
       a.parentNode.replaceChild(box, a);
     });
   });
+
+  // Motion: entrance on load, reveal on scroll. Skipped when the visitor asks for reduced motion.
+  (function () {
+    var root = document.documentElement, hdr = $('.hdr');
+    var onScroll = function () { if (hdr) hdr.classList.toggle('scrolled', window.scrollY > 12); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    root.classList.add('mo');
+    $$('.facts li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+
+    var dk = $('.deck');
+    if (dk) {
+      dk.classList.add('pre');
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        dk.classList.add('fanning'); dk.classList.remove('pre');
+        setTimeout(function () { dk.classList.remove('fanning'); }, 1500);
+      }); });
+      var tick = false;
+      window.addEventListener('scroll', function () {
+        if (tick) return; tick = true;
+        requestAnimationFrame(function () { tick = false; if (window.scrollY < 900) dk.style.setProperty('--py', (window.scrollY * -0.06).toFixed(1) + 'px'); });
+      }, { passive: true });
+    }
+
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; io.unobserve(el);
+        el.classList.add('in');
+        var wait = (parseFloat(el.style.getPropertyValue('--d')) || 0) + 1000;
+        setTimeout(function () { el.classList.remove('rv', 'rv-h', 'rv-z', 'in'); el.style.removeProperty('--d'); }, wait);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    var vh = window.innerHeight;
+    var arm = function (el, i, cls) {
+      if (!el || el.classList.contains('rv')) return;
+      if (el.getBoundingClientRect().top < vh * 0.92) return; // already on screen: leave it alone
+      el.classList.add('rv'); if (cls) el.classList.add(cls);
+      el.style.setProperty('--d', Math.min(i, 7) * 70 + 'ms');
+      io.observe(el);
+    };
+    var kids = function (box, fn) { Array.prototype.forEach.call(box.children, fn); };
+    var groups = ['.tiles', '.work', '.steps', '.pk-grid', '.quotes', '.rows', '.faq', '.ticks', '.acts-list', '.contacts'];
+    $$('main section:not(.hero):not(.phero):not(.trust)').forEach(function (sec) {
+      $$('.sec-head', sec).forEach(function (h) { kids(h, function (c, i) { arm(c, i, c.tagName === 'H2' ? 'rv-h' : ''); }); });
+      groups.forEach(function (g) { $$(g, sec).forEach(function (box) { kids(box, function (c, i) { arm(c, i % 4, ''); }); }); });
+      $$('.cards, .filters, .note, .prose', sec).forEach(function (c) { arm(c, 0, ''); });
+      $$('.two-col, .divas-grid', sec).forEach(function (box) { kids(box, function (c, i) { if (!c.querySelector('.rv')) arm(c, i * 2, ''); }); });
+      if (sec.classList.contains('cta-band')) { var w = $('.wrap', sec); if (w) kids(w, function (c, i) { if (!c.querySelector('.rv')) arm(c, i, c.tagName === 'H2' ? 'rv-z' : ''); }); }
+    });
+  })();
 })();
