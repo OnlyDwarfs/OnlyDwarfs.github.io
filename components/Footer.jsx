@@ -5,16 +5,16 @@ const Footer = () => (
       <div className="od-footer-cols">
         <div className="od-footer-col">
           <div className="od-footer-heading">Book</div>
-          <a href="intake.html">Request a quote</a>
-          <a href="#services">Services</a>
+          <a href="intake.html">Book a performer</a>
+          <a href="services.html">Acts</a>
+          <a href="packages.html">Packages</a>
           <a href="divas.html">DwarfDivas show</a>
-          <a href="#talent">Full roster</a>
+          <a href="roster.html">Full roster</a>
         </div>
         <div className="od-footer-col">
           <div className="od-footer-heading">Talent</div>
           <a href="talent.html">Apply to the roster</a>
-          <a href="talent.html">Open gigs</a>
-          <a href="talent.html">Talent portal</a>
+                    <a href="performer-login.html">Performer login</a>
         </div>
         <div className="od-footer-col">
           <div className="od-footer-heading">Clients</div>

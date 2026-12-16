@@ -1,43 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Portal — OnlyDwarfs</title>
-  <meta name="description" content="Create a client profile or look up your booking history with OnlyDwarfs. Book faster, track your events, get priority access." />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="colors_and_type.css" />
-  <link rel="stylesheet" href="site.css?v=4" />
-  <link rel="stylesheet" href="intake.css?v=3" />
-  <link rel="stylesheet" href="portal.css" />
-  <style>
-    /* Account for fixed nav height on intake pages */
-    .od-intake { padding-top: 64px; }
-    .od-intake-aside-inner { top: 104px; }
-    .od-intake-progress-bar { top: 64px; }
-    .od-intake-group-head { top: 154px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal | OnlyDwarfs</title>
+<meta name="description" content="Look up your OnlyDwarfs bookings or create a client profile.">
+<link rel="canonical" href="https://onlydwarfs.com/client.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnlyDwarfs">
+<meta property="og:url" content="https://onlydwarfs.com/client.html">
+<meta property="og:title" content="Client Portal | OnlyDwarfs">
+<meta property="og:description" content="Look up your OnlyDwarfs bookings or create a client profile.">
+<meta property="og:image" content="https://onlydwarfs.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="od.css?v=15">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HWJJNWGG2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9HWJJNWGG2');</script>
 </head>
 <body>
-  <div id="root" data-screen-label="Client Portal"></div>
-
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-  <script type="text/babel" src="components/Nav.jsx?v=5"></script>
-  <script type="text/babel" src="components/Footer.jsx?v=6"></script>
-  <script type="text/babel" src="components/ClientPortal.jsx"></script>
-
-  <script type="text/babel">
-    const App = () => (
-      <>
-        <Nav />
-        <ClientPortal />
-        <Footer />
-      </>
-    );
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html" aria-label="OnlyDwarfs home"><img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="143" height="64"></a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html" class="nav-divas">DwarfDivas</a></nav>
+    <a class="btn sm" href="intake.html">Book now</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html">DwarfDivas</a>
+    <a class="sub" href="talent.html">Performers: join the roster</a>
+    <a class="sub" href="client.html">Client portal</a>
+    <a class="sub" href="performer-login.html">Performer login</a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap form-shell">
+  <div class="form-side">
+    <h1>Your account. Your bookings.</h1>
+    <p class="lede">Create a profile once. Book faster every time. We'll remember your preferences so you never start from scratch.</p>
+    <ul class="pts">
+      <li><b>Faster bookings</b><span>Your info is on file. New event requests take half the time.</span></li>
+      <li><b>Booking history</b><span>Look up past events and request performers you loved again.</span></li>
+      <li><b>Priority access</b><span>Returning clients get first look at new talent and DwarfDivas dates.</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="tabs"><button type="button" class="chip" data-tab="create" aria-pressed="true">Create profile</button><button type="button" class="chip" data-tab="lookup" aria-pressed="false">My bookings</button></div>
+    <div data-pane="create">
+      <form class="form" id="client-form" novalidate>
+        <div class="fstep">
+          <h2>Your info</h2>
+          <label class="field" data-req="name"><span>Full name</span><input type="text" name="name" autocomplete="name"><div class="err">Add your name.</div></label>
+          <div class="two">
+            <label class="field" data-req="email"><span>Email</span><input type="email" name="email" autocomplete="email"><div class="err">Add your email.</div></label>
+            <label class="field"><span>Phone <em>(optional)</em></span><input type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+          <label class="field"><span>Company / group name <em>(optional)</em></span><input type="text" name="company" placeholder="Acme Corp, The Boys, etc."><div class="hint">For corporate clients and recurring groups.</div></label>
+          <h2 style="margin-top:28px">Your events</h2>
+          <fieldset class="field"><legend>What kinds of events do you typically book for? <em>(optional)</em></legend><div class="opts"><label><input type="checkbox" name="eventTypes" value="Bachelor / Bachelorette"><span>Bachelor / Bachelorette</span></label><label><input type="checkbox" name="eventTypes" value="Birthday Parties"><span>Birthday Parties</span></label><label><input type="checkbox" name="eventTypes" value="Corporate Events"><span>Corporate Events</span></label><label><input type="checkbox" name="eventTypes" value="Bar / Club Nights"><span>Bar / Club Nights</span></label><label><input type="checkbox" name="eventTypes" value="Weddings"><span>Weddings</span></label><label><input type="checkbox" name="eventTypes" value="Private Parties"><span>Private Parties</span></label><label><input type="checkbox" name="eventTypes" value="DwarfDivas Show"><span>DwarfDivas Show</span></label><label><input type="checkbox" name="eventTypes" value="Film / TV / Media"><span>Film / TV / Media</span></label></div></fieldset>
+          <label class="field"><span>How did you hear about us? <em>(optional)</em></span><input type="text" name="hearAbout" placeholder="Instagram, referral, Google, etc."></label>
+          <label class="field"><span>Anything we should know? <em>(optional)</em></span><textarea name="notes" rows="3" placeholder="Preferences, recurring events, anything useful upfront."></textarea></label>
+          <p class="fineprint">We'll store your profile securely and never share it with third parties.</p>
+          <div class="fnav"><button type="submit" class="btn">Create my profile</button></div>
+        </div>
+      </form>
+      <div class="form done" id="client-done" hidden>
+        <h2>Profile created.</h2>
+        <p>Your client profile has been saved. Next time you book, we'll already know who you are. No forms from scratch.</p>
+        <dl><div><dt>Name</dt><dd data-out="name"></dd></div><div><dt>Email</dt><dd data-out="email"></dd></div></dl>
+        <div class="btn-row"><a class="btn ghost" href="index.html">Back to home</a><a class="btn" href="intake.html">Book an event</a></div>
+      </div>
+    </div>
+    <div data-pane="lookup" hidden>
+      <form class="form" id="lookup-form" novalidate>
+        <div class="fstep">
+          <h2>Look up your bookings</h2>
+          <p class="fineprint">Enter the email you used when booking and we'll send your history.</p>
+          <label class="field" data-req="email"><span>Email address</span><input type="email" name="email" autocomplete="email"><div class="err">Add the email you booked with.</div></label>
+          <div class="fnav"><button type="submit" class="btn">Send my history</button></div>
+        </div>
+      </form>
+      <div class="form done" id="lookup-done" hidden>
+        <h2>Check your inbox.</h2>
+        <p>We've sent your booking history to <strong data-out="email"></strong>. If you don't see it in a few minutes, check spam.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="mark">
+        <img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="170" height="76" loading="lazy">
+        <p>Dwarf entertainment and talent booking. Based in Las Vegas, booked worldwide.</p>
+      </div>
+      <div><h4>Book</h4><ul>
+        <li><a href="intake.html">Book a performer</a></li>
+        <li><a href="packages.html">Packages and prices</a></li>
+        <li><a href="services.html">All acts</a></li>
+        <li><a href="roster.html">Full roster</a></li>
+        <li><a href="divas.html">DwarfDivas show</a></li>
+      </ul></div>
+      <div><h4>Cities</h4><ul>
+        <li><a href="las-vegas-dwarf-entertainment.html">Las Vegas</a></li>
+        <li><a href="los-angeles-dwarf-entertainment.html">Los Angeles</a></li>
+        <li><a href="miami-dwarf-entertainment.html">Miami</a></li>
+        <li><a href="nashville-dwarf-entertainment.html">Nashville</a></li>
+        <li><a href="new-york-dwarf-entertainment.html">New York</a></li>
+        <li><a href="scottsdale-dwarf-entertainment.html">Scottsdale</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="client.html">Client portal</a></li>
+        <li><a href="talent.html">Apply to the roster</a></li>
+        <li><a href="performer-login.html">Performer login</a></li>
+        <li><a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="mailto:ryderwarbrick0@gmail.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 OnlyDwarfs Entertainment LLC, Las Vegas, NV</span>
+      <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="hub.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+<script src="od.js?v=3"></script>
 </body>
 </html>

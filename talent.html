@@ -1,43 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join the Roster — OnlyDwarfs</title>
-  <meta name="description" content="Apply to join the OnlyDwarfs performer roster. We book 50+ events a month and pay well. Real bookings, you set your rate, we handle the client." />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="colors_and_type.css" />
-  <link rel="stylesheet" href="site.css?v=4" />
-  <link rel="stylesheet" href="intake.css?v=3" />
-  <link rel="stylesheet" href="portal.css" />
-  <style>
-    /* Account for fixed nav height on intake pages */
-    .od-intake { padding-top: 64px; }
-    .od-intake-aside-inner { top: 104px; }
-    .od-intake-progress-bar { top: 64px; }
-    .od-intake-group-head { top: 154px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dwarf Performer Jobs: Join the Roster | OnlyDwarfs</title>
+<meta name="description" content="Little people performers: apply to join the OnlyDwarfs roster. Steady bookings worldwide, you set your rate, we handle the client.">
+<link rel="canonical" href="https://onlydwarfs.com/talent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnlyDwarfs">
+<meta property="og:url" content="https://onlydwarfs.com/talent.html">
+<meta property="og:title" content="Dwarf Performer Jobs: Join the Roster | OnlyDwarfs">
+<meta property="og:description" content="Little people performers: apply to join the OnlyDwarfs roster. Steady bookings worldwide, you set your rate, we handle the client.">
+<meta property="og:image" content="https://onlydwarfs.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="od.css?v=15">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HWJJNWGG2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9HWJJNWGG2');</script>
 </head>
 <body>
-  <div id="root" data-screen-label="Talent Application"></div>
-
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-  <script type="text/babel" src="components/Nav.jsx?v=6"></script>
-  <script type="text/babel" src="components/Footer.jsx?v=7"></script>
-  <script type="text/babel" src="components/TalentApply.jsx?v=2"></script>
-
-  <script type="text/babel">
-    const App = () => (
-      <>
-        <Nav />
-        <TalentApply />
-        <Footer />
-      </>
-    );
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html" aria-label="OnlyDwarfs home"><img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="143" height="64"></a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html" class="nav-divas">DwarfDivas</a></nav>
+    <a class="btn sm" href="intake.html">Book now</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html">DwarfDivas</a>
+    <a class="sub" href="talent.html">Performers: join the roster</a>
+    <a class="sub" href="client.html">Client portal</a>
+    <a class="sub" href="performer-login.html">Performer login</a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap form-shell">
+  <div class="form-side">
+    <h1>Get paid to perform.</h1>
+    <p class="lede">We've booked 500+ events since 2020 and we're always looking for professionals who can show up, deliver, and represent the brand.</p>
+    <ul class="pts">
+      <li><b>Real bookings</b><span>We have the demand. We need the talent. That's the whole equation.</span></li>
+      <li><b>You set your rate</b><span>Tell us what you charge. We'll find events that work for both sides.</span></li>
+      <li><b>We handle the client</b><span>Contracts, logistics, payment. You just perform.</span></li>
+    </ul>
+    <div class="reach">Questions about the roster?
+      <a href="mailto:ryderwarbrick0@gmail.com">ryderwarbrick0@gmail.com</a>
+      <a href="tel:+17026092825">(702) 609-2825</a>
+    </div>
+  </div>
+  <div>
+    <form class="form" id="talent-form" novalidate>
+      <div class="fstep">
+        <h2>About you</h2>
+        <label class="field" data-req="name"><span>Full name</span><input type="text" name="name" autocomplete="name"><div class="err">Add your name.</div></label>
+        <div class="two">
+          <label class="field" data-req="email"><span>Email</span><input type="email" name="email" autocomplete="email"><div class="err">Add an email we can reply to.</div></label>
+          <label class="field" data-req="phone"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"><div class="err">Add a phone number.</div></label>
+        </div>
+        <label class="field" data-req="location"><span>Location (city, state)</span><input type="text" name="location" placeholder="Las Vegas, NV"><div class="err">Add where you're based.</div></label>
+        <h2 style="margin-top:28px">Your performance</h2>
+        <label class="field" data-req="performerType"><span>Performer type</span><select name="performerType"><option value="">Select your type</option><option>Dwarf Entertainer</option><option>Dwarf Dancer</option><option>Dwarf Comedian</option><option>Dwarf MC / Host</option><option>Dwarf Actor / Actress</option><option>Dwarf Stripper</option><option>Other</option></select><div class="err">Pick the closest one.</div></label>
+        <label class="field"><span>Your rate (per appearance) <em>(optional)</em></span><input type="text" name="rate" placeholder="e.g. $500 / appearance"><div class="hint">Ballpark is fine. We'll discuss specifics when we talk.</div></label>
+        <fieldset class="field"><legend>Types of gigs you want <em>(optional)</em></legend><div class="opts"><label><input type="checkbox" name="gigs" value="Bachelor / Bachelorette"><span>Bachelor / Bachelorette</span></label><label><input type="checkbox" name="gigs" value="Birthday Parties"><span>Birthday Parties</span></label><label><input type="checkbox" name="gigs" value="Corporate Events"><span>Corporate Events</span></label><label><input type="checkbox" name="gigs" value="Bar / Club Nights"><span>Bar / Club Nights</span></label><label><input type="checkbox" name="gigs" value="Weddings"><span>Weddings</span></label><label><input type="checkbox" name="gigs" value="Private Parties"><span>Private Parties</span></label><label><input type="checkbox" name="gigs" value="DwarfDivas Show"><span>DwarfDivas Show</span></label><label><input type="checkbox" name="gigs" value="Film / TV / Media"><span>Film / TV / Media</span></label></div></fieldset>
+        <h2 style="margin-top:28px">Your profile</h2>
+        <label class="field"><span>Social media handle <em>(optional)</em></span><input type="text" name="social" placeholder="@yourhandle"><div class="hint">Instagram, TikTok, or wherever you're most active. We'll look you up.</div></label>
+        <label class="field"><span>Short bio <em>(optional)</em></span><textarea name="bio" rows="5" placeholder="Who you are, what you bring to the room. No fluff, just the real version."></textarea></label>
+        <p class="fineprint">Submitting means you're interested. It's not a commitment. We'll reach out only if there's a fit.</p>
+        <div class="fnav"><button type="submit" class="btn">Apply to the roster</button></div>
+      </div>
+    </form>
+    <div class="form done" id="talent-done" hidden>
+      <h2>Application received.</h2>
+      <p>Our booking team reviews every application. If you're a fit, we'll reach out within 3–5 business days with next steps.</p>
+      <dl><div><dt>Name</dt><dd data-out="name"></dd></div><div><dt>Contact</dt><dd data-out="email"></dd></div><div><dt>Type</dt><dd data-out="type"></dd></div></dl>
+      <div class="btn-row"><a class="btn ghost" href="index.html">Back to home</a></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="mark">
+        <img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="170" height="76" loading="lazy">
+        <p>Dwarf entertainment and talent booking. Based in Las Vegas, booked worldwide.</p>
+      </div>
+      <div><h4>Book</h4><ul>
+        <li><a href="intake.html">Book a performer</a></li>
+        <li><a href="packages.html">Packages and prices</a></li>
+        <li><a href="services.html">All acts</a></li>
+        <li><a href="roster.html">Full roster</a></li>
+        <li><a href="divas.html">DwarfDivas show</a></li>
+      </ul></div>
+      <div><h4>Cities</h4><ul>
+        <li><a href="las-vegas-dwarf-entertainment.html">Las Vegas</a></li>
+        <li><a href="los-angeles-dwarf-entertainment.html">Los Angeles</a></li>
+        <li><a href="miami-dwarf-entertainment.html">Miami</a></li>
+        <li><a href="nashville-dwarf-entertainment.html">Nashville</a></li>
+        <li><a href="new-york-dwarf-entertainment.html">New York</a></li>
+        <li><a href="scottsdale-dwarf-entertainment.html">Scottsdale</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="client.html">Client portal</a></li>
+        <li><a href="talent.html">Apply to the roster</a></li>
+        <li><a href="performer-login.html">Performer login</a></li>
+        <li><a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="mailto:ryderwarbrick0@gmail.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 OnlyDwarfs Entertainment LLC, Las Vegas, NV</span>
+      <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="hub.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+<script src="od.js?v=3"></script>
 </body>
 </html>

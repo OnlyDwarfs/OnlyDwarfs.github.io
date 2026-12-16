@@ -1,47 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a Performer — OnlyDwarfs</title>
-  <meta name="description" content="Book a professional dwarf entertainer for your event. Submit your details and a real OnlyDwarfs booking agent replies within 24 hours with a custom quote." />
-  <link rel="canonical" href="https://onlydwarfs.com/intake.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://onlydwarfs.com/intake.html" />
-  <meta property="og:title" content="Book a Dwarf Entertainer — OnlyDwarfs" />
-  <meta property="og:description" content="Submit your event details and get a custom quote from OnlyDwarfs within 24 hours. Bachelor parties, birthdays, corporate events, Vegas nightlife." />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="colors_and_type.css" />
-  <link rel="stylesheet" href="site.css?v=4" />
-  <link rel="stylesheet" href="intake.css?v=3" />
-  <style>
-    /* Account for fixed nav height on intake pages */
-    .od-intake { padding-top: 64px; }
-    .od-intake-aside-inner { top: 104px; }
-    .od-intake-progress-bar { top: 64px; }
-    .od-intake-group-head { top: 154px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Dwarf Entertainer | OnlyDwarfs</title>
+<meta name="description" content="Tell us your date, city and event. A real OnlyDwarfs booking agent replies within 24 hours to lock down the details. No commitment.">
+<link rel="canonical" href="https://onlydwarfs.com/intake.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnlyDwarfs">
+<meta property="og:url" content="https://onlydwarfs.com/intake.html">
+<meta property="og:title" content="Book a Dwarf Entertainer | OnlyDwarfs">
+<meta property="og:description" content="Tell us your date, city and event. A real OnlyDwarfs booking agent replies within 24 hours to lock down the details. No commitment.">
+<meta property="og:image" content="https://onlydwarfs.com/assets/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="od.css?v=15">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9HWJJNWGG2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9HWJJNWGG2');</script>
 </head>
 <body>
-  <div id="root" data-screen-label="Booking Intake"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html" aria-label="OnlyDwarfs home"><img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="143" height="64"></a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html" class="nav-divas">DwarfDivas</a></nav>
+    <a class="btn sm" href="intake.html">Book now</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="services.html">Acts</a><a href="packages.html">Packages</a><a href="roster.html">Roster</a><a href="faq.html">FAQ</a><a href="divas.html">DwarfDivas</a>
+    <a class="sub" href="talent.html">Performers: join the roster</a>
+    <a class="sub" href="client.html">Client portal</a>
+    <a class="sub" href="performer-login.html">Performer login</a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap form-shell">
+  <div class="form-side">
+    <h1>Tell us the vibe.</h1>
+    <p class="lede">Two minutes, four short steps. A real booking agent replies within 24 hours to lock down the details. No bots. No commitment.</p>
+    <ul class="pts">
+      <li><b>Vetted talent</b><span>Every performer is trained for the room and show-ready.</span></li>
+      <li><b>A reply within 24 hours</b><span>Usually faster. We confirm the details, then you get your exact price.</span></li>
+      <li><b>We handle logistics</b><span>Contracts, riders, travel, coordination. You just enjoy the show.</span></li>
+    </ul>
+    <div class="reach">Need to talk to a human?
+      <a href="tel:+17026092825">(702) 609-2825</a>
+      <a href="mailto:ryderwarbrick0@gmail.com">ryderwarbrick0@gmail.com</a>
+    </div>
+  </div>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <div>
+    <form class="form" id="booking-form" novalidate>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="stepcount" aria-live="polite">Step 1 of 4</div>
 
-  <script type="text/babel" src="components/Nav.jsx?v=6"></script>
-  <script type="text/babel" src="components/Footer.jsx?v=7"></script>
-  <script type="text/babel" src="components/IntakeForm.jsx?v=1"></script>
+      <div class="fstep">
+        <h2>The event</h2>
+        <fieldset class="field" data-req="eventType"><legend>What kind of event is it?</legend><div class="opts"><label><input type="radio" name="eventType" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="eventType" value="Bachelor / Bachelorette"><span>Bachelor / Bachelorette</span></label><label><input type="radio" name="eventType" value="Private Party"><span>Private Party</span></label><label><input type="radio" name="eventType" value="Bar / Club Night"><span>Bar / Club Night</span></label><label><input type="radio" name="eventType" value="Corporate"><span>Corporate</span></label><label><input type="radio" name="eventType" value="Wedding"><span>Wedding</span></label><label><input type="radio" name="eventType" value="Other"><span>Other</span></label></div><div class="err">Pick the closest one.</div></fieldset>
+        <fieldset class="field"><legend>Which act do you want? <em>(optional)</em></legend><div class="opts"><label><input type="radio" name="act" value="Bachelor party"><span>Bachelor party</span></label><label><input type="radio" name="act" value="Exotic dancers"><span>Exotic dancers</span></label><label><input type="radio" name="act" value="Dwarf tossing"><span>Dwarf tossing</span></label><label><input type="radio" name="act" value="Elves and Santa"><span>Elves and Santa</span></label><label><input type="radio" name="act" value="KISS tribute"><span>KISS tribute</span></label><label><input type="radio" name="act" value="Bartender"><span>Bartender</span></label><label><input type="radio" name="act" value="Nightlife or club appearance"><span>Nightlife or club appearance</span></label><label><input type="radio" name="act" value="Corporate event"><span>Corporate event</span></label><label><input type="radio" name="act" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <label class="field"><span>Something else in mind? <em>(optional)</em></span><input type="text" name="actOther" placeholder="Oompa Loompas, Mini Elvis, a custom character"></label>
+        <label class="field"><span>Want a specific performer? <em>(optional)</em></span><input type="text" name="performer" placeholder="Name from the roster"></label>
+        <div class="fnav"><button type="button" class="btn" data-go="next">Next: date and place</button></div>
+      </div>
 
-  <script type="text/babel">
-    const App = () => (
-      <>
-        <Nav />
-        <IntakeForm />
-        <Footer />
-      </>
-    );
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-  </script>
+      <div class="fstep" hidden>
+        <h2>Date and place</h2>
+        <div class="two">
+          <label class="field" data-req="eventDate"><span>Event date</span><input type="date" name="eventDate"><div class="err">Add the date.</div></label>
+          <label class="field"><span>Start time <em>(optional)</em></span><input type="time" name="startTime"></label>
+        </div>
+        <label class="field" data-req="location"><span>City</span><input type="text" name="location" placeholder="Las Vegas, NV" autocomplete="address-level2"><div class="err">Add the city.</div></label>
+        <fieldset class="field"><legend>Where is it? <em>(optional)</em></legend><div class="opts"><label><input type="radio" name="venue" value="Hotel suite"><span>Hotel suite</span></label><label><input type="radio" name="venue" value="House or Airbnb"><span>House or Airbnb</span></label><label><input type="radio" name="venue" value="Bar or club"><span>Bar or club</span></label><label><input type="radio" name="venue" value="Restaurant"><span>Restaurant</span></label><label><input type="radio" name="venue" value="Event venue"><span>Event venue</span></label><label><input type="radio" name="venue" value="Office"><span>Office</span></label><label><input type="radio" name="venue" value="Other"><span>Other</span></label></div></fieldset>
+        <div class="fnav"><button type="button" class="btn ghost" data-go="back">Back</button><button type="button" class="btn" data-go="next">Next: the crowd</button></div>
+      </div>
+
+      <div class="fstep" hidden>
+        <h2>The crowd</h2>
+        <label class="field" data-req="headcount"><span>About how many guests?</span><input type="number" name="headcount" min="1" inputmode="numeric" placeholder="25"><div class="err">A rough number is fine.</div></label>
+        <fieldset class="field"><legend>How long do you need them? <em>(optional)</em></legend><div class="opts"><label><input type="radio" name="hours" value="1 hour"><span>1 hour</span></label><label><input type="radio" name="hours" value="2 hours"><span>2 hours</span></label><label><input type="radio" name="hours" value="4 hours"><span>4 hours</span></label><label><input type="radio" name="hours" value="Up to 8 hours"><span>Up to 8 hours</span></label><label><input type="radio" name="hours" value="Not sure"><span>Not sure</span></label></div></fieldset>
+        <fieldset class="field"><legend>How many performers? <em>(optional)</em></legend><div class="opts"><label><input type="radio" name="performers" value="1"><span>1</span></label><label><input type="radio" name="performers" value="2"><span>2</span></label><label><input type="radio" name="performers" value="3"><span>3</span></label><label><input type="radio" name="performers" value="4 or more"><span>4 or more</span></label><label><input type="radio" name="performers" value="Not sure"><span>Not sure</span></label></div></fieldset>
+        <fieldset class="field"><legend>Budget <em>(optional)</em></legend><div class="opts"><label><input type="radio" name="budget" value="$500 to $750"><span>$500 to $750</span></label><label><input type="radio" name="budget" value="$750 to $1,200"><span>$750 to $1,200</span></label><label><input type="radio" name="budget" value="$1,200 to $2,500"><span>$1,200 to $2,500</span></label><label><input type="radio" name="budget" value="$2,500 or more"><span>$2,500 or more</span></label></div><div class="hint">Packages start from $500 per performer. <a class="link" href="packages.html" target="_blank" rel="noopener">See packages</a></div></fieldset>
+        <div class="fnav"><button type="button" class="btn ghost" data-go="back">Back</button><button type="button" class="btn" data-go="next">Next: your details</button></div>
+      </div>
+
+      <div class="fstep" hidden>
+        <h2>About you</h2>
+        <label class="field" data-req="name"><span>Full name</span><input type="text" name="name" autocomplete="name"><div class="err">Add your name.</div></label>
+        <div class="two">
+          <label class="field" data-req="email"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"><div class="err">Add an email we can reply to.</div></label>
+          <label class="field" data-req="phone"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel"><div class="err">Add a phone number.</div></label>
+        </div>
+        <label class="field"><span>Anything else? <em>(optional)</em></span><textarea name="details" rows="4" placeholder="Theme, timeline, surprise elements, dress code. Anything helps."></textarea></label>
+        <label class="consent"><input type="checkbox" name="smsConsent"><span>I agree to receive text messages from OnlyDwarfs about my booking inquiry. Message &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <p class="fineprint">By submitting, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. We'll never share your details.</p>
+        <div class="fnav"><button type="button" class="btn ghost" data-go="back">Back</button><button type="submit" class="btn">Send my request</button></div>
+      </div>
+    </form>
+
+    <div class="form done" id="booking-done" hidden>
+      <h2>Request received.</h2>
+      <p>A booking agent will reach out within 24 hours to confirm the details of your event. Once we have the full picture, you get your exact price.</p>
+      <dl>
+        <div><dt>We'll reply to</dt><dd data-out="email"></dd></div>
+        <div><dt>Event</dt><dd data-out="event"></dd></div>
+        <div><dt>Date</dt><dd data-out="date"></dd></div>
+      </dl>
+      <p>In a hurry? Call or text <a class="link" href="tel:+17026092825">(702) 609-2825</a>.</p>
+      <div class="btn-row" style="margin-top:22px"><a class="btn ghost" href="index.html">Back to home</a><a class="btn" href="packages.html">See packages</a></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="mark">
+        <img src="assets/OnlyDwarfsLOGOText-outline-sm.svg" alt="OnlyDwarfs" width="170" height="76" loading="lazy">
+        <p>Dwarf entertainment and talent booking. Based in Las Vegas, booked worldwide.</p>
+      </div>
+      <div><h4>Book</h4><ul>
+        <li><a href="intake.html">Book a performer</a></li>
+        <li><a href="packages.html">Packages and prices</a></li>
+        <li><a href="services.html">All acts</a></li>
+        <li><a href="roster.html">Full roster</a></li>
+        <li><a href="divas.html">DwarfDivas show</a></li>
+      </ul></div>
+      <div><h4>Cities</h4><ul>
+        <li><a href="las-vegas-dwarf-entertainment.html">Las Vegas</a></li>
+        <li><a href="los-angeles-dwarf-entertainment.html">Los Angeles</a></li>
+        <li><a href="miami-dwarf-entertainment.html">Miami</a></li>
+        <li><a href="nashville-dwarf-entertainment.html">Nashville</a></li>
+        <li><a href="new-york-dwarf-entertainment.html">New York</a></li>
+        <li><a href="scottsdale-dwarf-entertainment.html">Scottsdale</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="client.html">Client portal</a></li>
+        <li><a href="talent.html">Apply to the roster</a></li>
+        <li><a href="performer-login.html">Performer login</a></li>
+        <li><a href="https://www.tiktok.com/@onlydwarfs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="mailto:ryderwarbrick0@gmail.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 OnlyDwarfs Entertainment LLC, Las Vegas, NV</span>
+      <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="hub.html">Staff</a></span>
+    </div>
+  </div>
+</footer>
+<script src="od.js?v=3"></script>
 </body>
 </html>
