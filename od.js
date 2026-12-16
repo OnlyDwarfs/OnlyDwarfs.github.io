@@ -227,4 +227,21 @@
     tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.getAttribute('data-tab')); }); });
     pick(location.hash === '#bookings' ? 'lookup' : 'create');
   }
+
+  // Work clips: play the YouTube video in place
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-yt]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = (a.querySelector('img') || {}).alt || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var box = document.createElement('div');
+      box.className = 'clip-media';
+      box.appendChild(f);
+      a.parentNode.replaceChild(box, a);
+    });
+  });
 })();
