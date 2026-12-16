@@ -36,15 +36,16 @@ const Nav = () => {
           <span /><span /><span />
         </button>
         <ul className="od-nav-links od-nav-links-left">
-          <li><a href="services.html">Services</a></li>
+          <li><a href="services.html">Acts</a></li>
           <li><a href="roster.html">Roster</a></li>
-          <li><a href={href('#process')}>Process</a></li>
+          <li><a href="packages.html">Packages</a></li>
         </ul>
         <a href="index.html" className="od-nav-logo">
           <img src="assets/OnlyDwarfsLOGOText.svg" alt="OnlyDwarfs" className="od-nav-logo-img" />
         </a>
         <ul className="od-nav-links od-nav-links-right">
-          <li><a href="divas.html">Divas Show</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="divas.html">DwarfDivas</a></li>
           <li><a href="performer-login.html">Login</a></li>
           <li>
             <a href="intake.html" className="od-nav-cta">
@@ -58,10 +59,11 @@ const Nav = () => {
       </div>
       {/* Phone-only dropdown: the same links as the desktop bar */}
       <div id="od-nav-menu" className="od-nav-menu" hidden={!menuOpen}>
-        <a href="services.html" onClick={() => setMenuOpen(false)}>Services</a>
+        <a href="services.html" onClick={() => setMenuOpen(false)}>Acts</a>
         <a href="roster.html" onClick={() => setMenuOpen(false)}>Roster</a>
-        <a href={href('#process')} onClick={() => setMenuOpen(false)}>Process</a>
-        <a href="divas.html" onClick={() => setMenuOpen(false)}>Divas Show</a>
+        <a href="packages.html" onClick={() => setMenuOpen(false)}>Packages</a>
+        <a href="faq.html" onClick={() => setMenuOpen(false)}>FAQ</a>
+        <a href="divas.html" onClick={() => setMenuOpen(false)}>DwarfDivas</a>
         <a href="performer-login.html" onClick={() => setMenuOpen(false)}>Login</a>
       </div>
     </nav>

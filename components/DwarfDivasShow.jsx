@@ -111,8 +111,8 @@ const DwarfDivasShow = () => {
         </div>
         <div className="dd-hero-card">
           <span className="dd-kicker dd-kicker-dark">Live in downtown Vegas</span>
-          <span className="dd-hero-card-title">Fridays &amp; Saturdays</span>
-          <span className="dd-hero-card-meta">8 PM · The Nerd Bar · Fremont St</span>
+          <span className="dd-hero-card-title">Back in January 2027</span>
+          <span className="dd-hero-card-meta">The Nerd Bar · Fremont St</span>
           <a className="dd-pill dd-pill-pink" href="#tickets">Get tickets</a>
         </div>
         <div className="dd-hero-fade" aria-hidden="true" />
@@ -123,8 +123,8 @@ const DwarfDivasShow = () => {
         <div className="dd-about-copy dd-hero-out">
           <span className="dd-kicker">Comedy burlesque · Downtown Las Vegas</span>
           <h1 className="dd-h1">The only all-dwarf burlesque show in Vegas.</h1>
-          <p className="dd-gold">Fridays &amp; Saturdays · The Nerd Bar · Fremont Street</p>
-          <p className="dd-lede">Showgirls, a ringmaster host, pirate night and a front row that ends up in the act. 21+, two shows every weekend.</p>
+          <p className="dd-gold">Back in January 2027 · The Nerd Bar · Fremont Street</p>
+          <p className="dd-lede">Showgirls, a ringmaster host, pirate night and a front row that ends up in the act. 21+. Back in January 2027.</p>
           <div className="dd-cta-row">
             <a className="dd-pill" href="#tickets">Get tickets</a>
             <div className="dd-next">
@@ -260,7 +260,7 @@ const DwarfDivasShow = () => {
               <div><span className="dd-label">Getting there</span><p>Inside Neonopolis on Fremont. Take the escalator up; park in the Neonopolis garage or rideshare.</p></div>
               <div><span className="dd-label">Before the show</span><p>Bowling, arcade and skee-ball in the same venue</p></div>
               <div><span className="dd-label">Ages</span><p>21+ only, valid photo ID at the door</p></div>
-              <div><span className="dd-label">Times</span><p>Doors 7 PM · show 8 PM, Fridays &amp; Saturdays</p></div>
+              <div><span className="dd-label">Times</span><p>Doors 7 PM · show 8 PM</p></div>
             </div>
           </div>
           <div className="dd-venue-pics dd-rv-r">
@@ -275,7 +275,7 @@ const DwarfDivasShow = () => {
       <section className="dd-burst" aria-labelledby="dd-cta-title">
         <div className="dd-burst-inner dd-rv">
           <h2 id="dd-cta-title" className="dd-burst-title">See it before your friends do</h2>
-          <p className="dd-gold dd-gold-lg">Fridays &amp; Saturdays</p>
+          <p className="dd-gold dd-gold-lg">Back in January 2027</p>
           <a className="dd-pill dd-pill-lg" href="#tickets">Get tickets</a>
           <p className="dd-burst-meta">Doors 7PM · Show 8PM · The Nerd · Fremont Street</p>
           <p className="dd-burst-private">Want the Divas at your event? <a href="intake.html">Book a private show</a></p>
