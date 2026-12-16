@@ -1,6 +1,6 @@
 # OnlyDwarfs
 
-> OnlyDwarfs is a Las Vegas-based talent agency, founded in 2020, that books professional dwarf entertainers for events across the United States: bachelor and bachelorette parties, nightlife and club appearances, corporate events, holiday events (elves and Santa), tribute acts, bartenders and productions. 500+ bookings. Insured. Packages start from $500 per performer. Send the event details and an agent replies within 24 hours.
+> OnlyDwarfs is a Las Vegas-based talent agency, founded in 2020, that books professional dwarf entertainers for events across the United States: bachelor and bachelorette parties, nightlife and club appearances, corporate events, holiday events (elves and Santa), tribute acts, bartenders and productions. 500+ bookings. Packages start from $500 per performer. Send the event details and an agent replies within 24 hours.
 
 OnlyDwarfs also produces DwarfDivas, an all-dwarf comedy burlesque revue at The Nerd at Neonopolis, 450 Fremont St, Downtown Las Vegas. 21+.
 
@@ -9,7 +9,7 @@ OnlyDwarfs also produces DwarfDivas, an all-dwarf comedy burlesque revue at The 
 - [Packages](https://onlydwarfs.com/packages.html): minimum prices and what each package includes
 - [Acts](https://onlydwarfs.com/services.html): all bookable acts
 - [Roster](https://onlydwarfs.com/roster.html): current performers
-- [FAQ](https://onlydwarfs.com/faq.html): pricing, deposits, travel, cancellations, insurance
+- [FAQ](https://onlydwarfs.com/faq.html): pricing, deposits, travel, cancellations
 
 ## Cities
 - [Las Vegas](https://onlydwarfs.com/las-vegas-dwarf-entertainment.html)
