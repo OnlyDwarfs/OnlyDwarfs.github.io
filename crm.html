@@ -706,6 +706,7 @@ function setStage(stage) {
 
 async function saveModal() {
   if (!activeLeadId) return;
+  const leadId = activeLeadId; // keep it: closing the pop-up clears activeLeadId
   const activeBtn = document.querySelector('.stage-btn.active');
   const newStage = activeBtn ? activeBtn.textContent.replace('● ','').trim() : null;
   const newNotes = document.getElementById('m-notes').value;
@@ -725,7 +726,7 @@ async function saveModal() {
 
   try {
     const fd = new FormData();
-    fd.append('data', JSON.stringify({ action: 'updateLead', leadId: activeLeadId, stage: newStage, notes: newNotes, amount: newAmount }));
+    fd.append('data', JSON.stringify({ action: 'updateLead', leadId: leadId, stage: newStage, notes: newNotes, amount: newAmount }));
     await fetch(SCRIPT_URL, { method: 'POST', body: fd, mode: 'no-cors' });
     showToast('✓ Lead updated', 'success');
   } catch(e) {
@@ -1036,6 +1037,7 @@ function copyField(id) {
 // ── MARK LOST ────────────────────────────────────────────────────
 async function markLost() {
   if (!activeLeadId) return;
+  const leadId = activeLeadId; // keep it: closing the pop-up clears activeLeadId
   const lead = allLeads.find(l => l.id === activeLeadId);
   if (!lead) return;
   lead.stage = 'Lost';
@@ -1045,7 +1047,7 @@ async function markLost() {
   showToast('✕ Marked as lost', '');
   try {
     const fd = new FormData();
-    fd.append('data', JSON.stringify({ action: 'updateLead', leadId: activeLeadId, stage: 'Lost', notes: lead.notes }));
+    fd.append('data', JSON.stringify({ action: 'updateLead', leadId: leadId, stage: 'Lost', notes: lead.notes }));
     await fetch(SCRIPT_URL, { method: 'POST', body: fd, mode: 'no-cors' });
   } catch(e) {}
 }
