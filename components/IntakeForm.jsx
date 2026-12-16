@@ -5,6 +5,7 @@ const IntakeForm = () => {
     type: '', date: '', location: '',
     guests: '', details: '',
   });
+  const [smsConsent, setSmsConsent] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
   const [focused, setFocused] = React.useState(null);
@@ -44,6 +45,7 @@ const IntakeForm = () => {
           location: form.location,
           headcount: form.guests,
           details: form.details,
+          smsConsent: smsConsent,
           source: 'website',
         }),
       });
@@ -73,10 +75,6 @@ const IntakeForm = () => {
             A booking agent will reach out within 24 hours with a custom quote and a shortlist of performers for your event.
           </p>
           <div className="od-intake-success-meta">
-            <div className="od-intake-success-row">
-              <span>Reference</span>
-              <span className="od-mono">OD-{Math.random().toString(36).slice(2, 8).toUpperCase()}</span>
-            </div>
             <div className="od-intake-success-row">
               <span>Contact</span>
               <span>{form.email}</span>
@@ -288,10 +286,10 @@ const IntakeForm = () => {
             <div className="od-intake-submit-row">
               <div className="od-intake-legal">
                 <label className="od-sms-consent">
-                  <input type="checkbox" defaultChecked style={{marginRight:'7px', accentColor:'#9B59F5', flexShrink:0, marginTop:'2px'}} />
+                  <input type="checkbox" checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)} style={{marginRight:'7px', accentColor:'var(--od-blue)', flexShrink:0, marginTop:'2px'}} />
                   <span>I agree to receive text messages from OnlyDwarfs about my booking inquiry. Message &amp; data rates may apply. Reply STOP to opt out.</span>
                 </label>
-                <div style={{marginTop:'8px'}}>By submitting, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>. We'll never share your details.</div>
+                <div style={{marginTop:'8px'}}>By submitting, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. We'll never share your details.</div>
               </div>
               <button type="submit" className="od-btn-primary od-btn-lg od-intake-submit" disabled={submitting}>
                 {submitting ? 'Sending…' : <>Request my quote <span className="od-btn-arrow">→</span></>}
