@@ -485,15 +485,11 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .clip-media .play { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
 .clip-media:hover .play { transform: scale(1.12); }
 .btn:active { transform: translateY(1px) scale(.98); }
-/* White outline on the OnlyDwarfs logo (header and footer) */
-.logo img, .ftr .mark img, .h1-logo { --o: 2px; filter: drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(var(--o) * -1) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(var(--o) * -1) 0 #fff); }
-.hdr-in { height: 80px; }
-.logo img { height: 60px; }
-.ftr .mark img { height: 72px; }
-@media (max-width: 900px) { .hdr-in { height: 68px; } .logo img { height: 48px; } }
+/* The white outline is drawn inside the logo files (-outline for big, -outline-sm for small uses) */
+.hdr-in { height: 84px; }
+.logo img { height: 64px; }
+.ftr .mark img { height: 76px; }
+@media (max-width: 900px) { .hdr-in { height: 70px; } .logo img { height: 52px; } }
 /* Hero headline: the logo stands in for the words "only dwarfs" */
-.h1-logo { --o: 3px; display: block; height: 1.75em; width: auto; margin: .06em 0 .12em -.04em; }
-/* 2.63em makes the capital D in the logo lettering the same height as the headline capitals */
-.h1-logo { height: 2.63em; margin: -.26em 0 .1em -.04em; }
-@media (max-width: 900px) { .h1-logo { --o: 2px; } }
+.h1-logo { display: block; width: min(104%, 7.4em); height: auto; margin: -.2em 0 .08em -.12em; }
 @media (min-width: 901px) { .hero h1.h1-brand { font-size: clamp(46px, 6.3vw, 86px); } }
