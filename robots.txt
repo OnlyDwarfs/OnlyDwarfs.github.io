@@ -12,7 +12,6 @@ Disallow: /roster-mgr.html
 Disallow: /pages-mgr.html
 Disallow: /perf-accounts.html
 Disallow: /performer-dashboard.html
-Disallow: /performer-login.html
 Disallow: /performer-portal.html
 Disallow: /portal-overview.html
 Disallow: /preview.html
