@@ -144,7 +144,10 @@
 
     bf.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!check(steps[cur])) return;
+      // Enter (or Go on a phone keyboard) submits the form from any step: before the last step it means "next", never "send".
+      if (cur < steps.length - 1) { if (check(steps[cur])) show(cur + 1); return; }
+      // Nothing is sent until every step is complete, contact details included.
+      for (var i = 0; i < steps.length; i++) { if (!check(steps[i])) { if (i !== cur) { show(i); check(steps[i]); } return; } }
       var btn = $('[type="submit"]', bf); btn.disabled = true; btn.textContent = 'Sending';
       // The new answers ride along inside "details" as labelled lines, so the CRM needs no change.
       var lines = [
