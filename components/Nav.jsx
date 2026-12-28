@@ -52,9 +52,6 @@ const Nav = () => {
               <span className="od-nav-cta-dot" /> Book now
             </a>
           </li>
-          <li>
-            <a href="login.html" className="od-nav-staff" title="Staff portal"></a>
-          </li>
         </ul>
       </div>
       {/* Phone-only dropdown: the same links as the desktop bar */}
