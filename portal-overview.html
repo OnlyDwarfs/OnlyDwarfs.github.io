@@ -157,6 +157,9 @@
 <script>
 
 var CRM_URL = 'https://script.google.com/macros/s/AKfycbwEo1SmfVmXy8WCopvrbmgh3Rmea-2jVTE4VRxfLoj58PuwW3nsaVEroIZuCNJzmC0Jdw/exec';
+// Performer details come from a public sign-up form, so never print them as raw HTML
+function h(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function hid(s) { return String(s == null ? '' : s).replace(/[^\w-]/g, ''); }
 var allPerformers = [];
 
 var toastTimer;
@@ -199,12 +202,12 @@ function render(data) {
   } else {
     pList.innerHTML = pending.map(function(p){
       return '<div class="pending-row">' +
-        '<div class="avatar">' + initials(p.name) + '</div>' +
-        '<div class="pending-name">' + (p.name || '—') + '<div class="pending-sub">' + (p.email || '') + '</div></div>' +
-        '<div class="tag tag-orange">' + (p.status || 'Pending') + '</div>' +
+        '<div class="avatar">' + h(initials(p.name)) + '</div>' +
+        '<div class="pending-name">' + h(p.name || '—') + '<div class="pending-sub">' + h(p.email || '') + '</div></div>' +
+        '<div class="tag tag-orange">' + h(p.status || 'Pending') + '</div>' +
         '<div class="pending-actions">' +
-          '<button class="btn-approve" onclick="setStatus(\'' + p.id + '\',\'Active\',this)">Approve</button>' +
-          '<button class="btn-decline" onclick="setStatus(\'' + p.id + '\',\'Inactive\',this)">Decline</button>' +
+          '<button class="btn-approve" onclick="setStatus(\'' + hid(p.id) + '\',\'Active\',this)">Approve</button>' +
+          '<button class="btn-decline" onclick="setStatus(\'' + hid(p.id) + '\',\'Inactive\',this)">Decline</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -218,8 +221,8 @@ function render(data) {
     aList.innerHTML = active.map(function(p){
       var pct = profilePct(p);
       return '<div class="perf-row">' +
-        '<div class="avatar">' + initials(p.name) + '</div>' +
-        '<div class="perf-name">' + (p.name || '—') + '<div class="perf-sub">' + (p.city || '') + '</div></div>' +
+        '<div class="avatar">' + h(initials(p.name)) + '</div>' +
+        '<div class="perf-name">' + h(p.name || '—') + '<div class="perf-sub">' + h(p.city || '') + '</div></div>' +
         '<div class="tag ' + (pct === 100 ? 'tag-green' : pct >= 60 ? 'tag-blue' : 'tag-orange') + '">' + pct + '%</div>' +
       '</div>';
     }).join('');
@@ -234,7 +237,7 @@ function render(data) {
     cList.innerHTML = sorted.slice(0, 8).map(function(p){
       var pct = profilePct(p);
       return '<div class="progress-item">' +
-        '<div class="progress-label"><span>' + (p.name || '—') + '</span><span>' + pct + '%</span></div>' +
+        '<div class="progress-label"><span>' + h(p.name || '—') + '</span><span>' + pct + '%</span></div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
       '</div>';
     }).join('');
@@ -265,7 +268,7 @@ async function load() {
     if (!data.talent) throw new Error(data.error || 'No talent array');
     render(data.talent);
   } catch(e) {
-    var msg = e.name === 'AbortError' ? 'Request timed out. Refresh to retry.' : e.message;
+    var msg = e.name === 'AbortError' ? 'Request timed out. Refresh to retry.' : h(e.message);
     ['stat-active','stat-pending','stat-incomplete','stat-total'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
     document.getElementById('pending-list').innerHTML = '<div class="empty-state">⚠ ' + msg + '</div>';
     document.getElementById('active-list').innerHTML  = '<div class="empty-state">⚠ ' + msg + '</div>';

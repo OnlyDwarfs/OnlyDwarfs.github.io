@@ -964,20 +964,20 @@
 
     grid.innerHTML = filtered.map(p => {
       const photo = p.photo
-        ? `<img src="${p.photo}" alt="${p.name}" onerror="this.style.display='none';this.nextSibling.style.display='flex'">`
+        ? `<img src="${obEsc(p.photo)}" alt="${obEsc(p.name)}" onerror="this.style.display='none';this.nextSibling.style.display='flex'">`
         : '';
       const fallback = p.photo ? `<span style="display:none;font-size:40px">🎭</span>` : `<span style="font-size:40px">🎭</span>`;
-      const statusClass = 's-' + (p.status || 'Inactive');
+      const statusClass = 's-' + String(p.status || 'Inactive').replace(/[^\w-]/g, '');
       return `
-        <div class="rstr-card" data-id="${p.id}">
+        <div class="rstr-card" data-id="${obEsc(p.id)}">
           <div class="rstr-photo">
             ${photo}${fallback}
-            <span class="rstr-status ${statusClass}">${p.status || '—'}</span>
+            <span class="rstr-status ${statusClass}">${obEsc(p.status || '—')}</span>
           </div>
           <div class="rstr-info">
-            <div class="rstr-name">${p.name || '—'}</div>
-            <div class="rstr-type">${p.performerType || 'Performer'} · ${p.location || '?'}</div>
-            <button class="rstr-edit-btn" onclick="openEdit('${p.id}')">✏ Edit Profile</button>
+            <div class="rstr-name">${obEsc(p.name || '—')}</div>
+            <div class="rstr-type">${obEsc(p.performerType || 'Performer')} · ${obEsc(p.location || '?')}</div>
+            <button class="rstr-edit-btn" onclick="openEdit('${String(p.id).replace(/[^\w-]/g, '')}')">✏ Edit Profile</button>
           </div>
         </div>`;
     }).join('');
@@ -1194,7 +1194,7 @@
   }
 
   function obEsc(s) {
-    ,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 </script>
 </body>
 </html>

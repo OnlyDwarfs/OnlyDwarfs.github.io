@@ -783,6 +783,7 @@ async function loadAvailability() {
 }
 
 // ── STATE ──
+function h(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 let availData = { submissions: {}, allDates: [] };
 let activePerformer = 'all'; // 'all' or a cast name
 
@@ -867,7 +868,7 @@ function renderAvailabilityGrid(data) {
   const noted = Object.entries(submissions).filter(function(e){ return e[1].notes && e[1].notes.trim(); });
   if (noted.length) {
     calHtml += '<div class="avail-notes">';
-    noted.forEach(function(e){ calHtml += '<div class="avail-note-row"><div class="avail-note-name">' + e[0].split(' ')[0] + '</div><div class="avail-note-text">' + e[1].notes + '</div></div>'; });
+    noted.forEach(function(e){ calHtml += '<div class="avail-note-row"><div class="avail-note-name">' + h(e[0].split(' ')[0]) + '</div><div class="avail-note-text">' + h(e[1].notes) + '</div></div>'; });
     calHtml += '</div>';
   }
   html += '<div class="avail-cal-wrap">' + calHtml + '</div>';

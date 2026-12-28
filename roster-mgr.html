@@ -366,6 +366,9 @@
 <script>
 
 const CRM = 'https://script.google.com/macros/s/AKfycbwEo1SmfVmXy8WCopvrbmgh3Rmea-2jVTE4VRxfLoj58PuwW3nsaVEroIZuCNJzmC0Jdw/exec';
+// Performer details come from a public sign-up form, so never print them as raw HTML
+function h(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function hid(s) { return String(s == null ? '' : s).replace(/[^\w-]/g, ''); }
 let all = [], activeId = null, sortCol = 'name', sortDir = 1, editMode = false;
 
 /* ── LOAD ── */
@@ -387,7 +390,7 @@ async function load() {
     stats(all);
   } catch(e) {
     clearTimeout(slow);
-    tbody().innerHTML = `<tr class="tbl-msg"><td colspan="10">⚠️ ${e.name==='AbortError'?'Timed out (35s). Try Refresh.':e.message}</td></tr>`;
+    tbody().innerHTML = `<tr class="tbl-msg"><td colspan="10">⚠️ ${e.name==='AbortError'?'Timed out (35s). Try Refresh.':h(e.message)}</td></tr>`;
   }
 }
 
@@ -405,10 +408,10 @@ function populateFilters() {
   const locs  = [...new Set(all.map(p=>(p.location||'').split(/[,\/]/)[0].trim()).filter(Boolean))].sort();
 
   const ft = document.getElementById('f-type');
-  ft.innerHTML = '<option value="">All Types</option>' + types.map(t=>`<option>${t}</option>`).join('');
+  ft.innerHTML = '<option value="">All Types</option>' + types.map(t=>`<option>${h(t)}</option>`).join('');
 
   const fl = document.getElementById('f-loc');
-  fl.innerHTML = '<option value="">All Locations</option>' + locs.map(l=>`<option>${l}</option>`).join('');
+  fl.innerHTML = '<option value="">All Locations</option>' + locs.map(l=>`<option>${h(l)}</option>`).join('');
 }
 
 /* ── SORT ── */
@@ -471,8 +474,8 @@ function render() {
 function buildRow(p, n) {
   const init = (p.name||'?')[0].toUpperCase();
   const av   = p.photo
-    ? `<img src="${p.photo}" alt="" onerror="this.style.display='none';this.parentNode.textContent='${init}'">`
-    : init;
+    ? `<img src="${h(p.photo)}" alt="" onerror="this.style.display='none';this.parentNode.textContent='${hid(init)||'?'}'">`
+    : h(init);
 
   const badge = p.status==='Active'  ? 'badge-active'
               : p.status==='Pending' ? 'badge-pending' : 'badge-inactive';
@@ -480,34 +483,34 @@ function buildRow(p, n) {
   const phone = (p.phone||'').trim();
   const email = (p.email||'').trim();
   const phoneCell = phone && phone.length > 3
-    ? `<a class="phone-link" href="tel:${phone}" onclick="event.stopPropagation()">${phone}</a>`
+    ? `<a class="phone-link" href="tel:${h(phone)}" onclick="event.stopPropagation()">${h(phone)}</a>`
     : `<span class="no-data">—</span>`;
   const emailCell = email && email.includes('@')
-    ? `<a class="email-link" href="mailto:${email}" onclick="event.stopPropagation()" title="${email}">${email}</a>`
+    ? `<a class="email-link" href="mailto:${h(email)}" onclick="event.stopPropagation()" title="${h(email)}">${h(email)}</a>`
     : `<span class="no-data">—</span>`;
 
   const skills = (p.performerType||'').split(/[,\/&+]/).map(s=>s.trim()).filter(s=>s.length>0).slice(0,3);
   const skillsCell = skills.length
-    ? `<div class="skill-tags">${skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')}</div>`
+    ? `<div class="skill-tags">${skills.map(s=>`<span class="skill-tag">${h(s)}</span>`).join('')}</div>`
     : `<span class="no-data">—</span>`;
 
-  const loc  = p.location || '<span class="no-data">—</span>';
-  const rate = p.rate     || '<span class="no-data">—</span>';
+  const loc  = h(p.location) || '<span class="no-data">—</span>';
+  const rate = h(p.rate) || '<span class="no-data">—</span>';
 
-  return `<tr id="row-${p.id}"${activeId===p.id?' class="selected"':''} onclick="openDP('${p.id}')">
+  return `<tr id="row-${hid(p.id)}"${activeId===p.id?' class="selected"':''} onclick="openDP('${hid(p.id)}')">
     <td class="td-num">${n}</td>
     <td class="td-avatar"><div class="avatar">${av}</div></td>
     <td class="td-name">
-      <div class="n-name">${p.name||'—'}</div>
-      ${p.social ? `<div class="n-stage">@${p.social}</div>` : ''}
+      <div class="n-name">${h(p.name||'—')}</div>
+      ${p.social ? `<div class="n-stage">@${h(p.social)}</div>` : ''}
     </td>
     <td class="td-phone">${phoneCell}</td>
     <td><div style="max-width:180px;overflow:hidden;text-overflow:ellipsis">${emailCell}</div></td>
     <td class="td-loc">${loc}</td>
     <td class="td-skills">${skillsCell}</td>
     <td style="color:#666">${rate}</td>
-    <td class="td-status"><span class="badge ${badge}">${p.status||'Inactive'}</span></td>
-    <td class="td-act"><button class="row-btn" onclick="event.stopPropagation();openDP('${p.id}')">→</button></td>
+    <td class="td-status"><span class="badge ${badge}">${h(p.status||'Inactive')}</span></td>
+    <td class="td-act"><button class="row-btn" onclick="event.stopPropagation();openDP('${hid(p.id)}')">→</button></td>
   </tr>`;
 }
 
@@ -525,8 +528,8 @@ function openDP(id) {
   // Avatar
   const init = (p.name||'?')[0].toUpperCase();
   document.getElementById('dp-av').innerHTML = p.photo
-    ? `<img src="${p.photo}" alt="" onerror="this.parentNode.textContent='${init}'">`
-    : init;
+    ? `<img src="${h(p.photo)}" alt="" onerror="this.parentNode.textContent='${hid(init)||'?'}'">`
+    : h(init);
 
   document.getElementById('dp-name').textContent  = p.name || '—';
   document.getElementById('dp-stage').textContent = p.performerType ? `Act: ${p.performerType}` : 'No act type set';
@@ -539,12 +542,12 @@ function openDP(id) {
   const em = (p.email||'').trim();
   const dv = document.getElementById('dp-v-phone');
   if (ph && ph.length > 3) {
-    dv.innerHTML = `<a href="tel:${ph}" style="color:#00AFF0;text-decoration:none">${ph}</a>`;
+    dv.innerHTML = `<a href="tel:${h(ph)}" style="color:#00AFF0;text-decoration:none">${h(ph)}</a>`;
     dv.className = 'val phone-big';
   } else { dv.textContent = 'Not on file'; dv.className = 'val dim'; }
 
   const de = document.getElementById('dp-v-email');
-  if (em && em.includes('@')) de.innerHTML = `<a href="mailto:${em}">${em}</a>`;
+  if (em && em.includes('@')) de.innerHTML = `<a href="mailto:${h(em)}">${h(em)}</a>`;
   else { de.textContent = 'Not on file'; de.className = 'val dim'; }
 
   setField('dp-v-rate',  p.rate,        'Not set');
@@ -554,7 +557,7 @@ function openDP(id) {
 
   const soc = (p.social||'').trim();
   const ds  = document.getElementById('dp-v-social');
-  if (soc) ds.innerHTML = `<a href="https://instagram.com/${soc}" target="_blank">@${soc}</a>`;
+  if (soc) ds.innerHTML = `<a href="https://instagram.com/${encodeURIComponent(soc)}" target="_blank" rel="noopener">@${h(soc)}</a>`;
   else { ds.textContent = '—'; ds.className = 'val dim'; }
 
   setField('dp-v-type', p.performerType, 'Not set');
