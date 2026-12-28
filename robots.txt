@@ -15,7 +15,6 @@ Disallow: /performer-dashboard.html
 Disallow: /performer-portal.html
 Disallow: /portal-overview.html
 Disallow: /preview.html
-Disallow: /quote.html
 Disallow: /data.json
 Disallow: /CRM_Script.gs
 Disallow: /client.html
