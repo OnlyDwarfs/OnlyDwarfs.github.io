@@ -214,9 +214,12 @@
 
   <script type="text/babel">
     const CRM_URL     = 'https://script.google.com/macros/s/AKfycbwEo1SmfVmXy8WCopvrbmgh3Rmea-2jVTE4VRxfLoj58PuwW3nsaVEroIZuCNJzmC0Jdw/exec';
-    const ADMIN_EMAIL = 'ryder@onlydwarfs.com';
-    const ADMIN_FULL  = 'ryderwarbrick@onlydwarfs.com';
-    const MANAGER_EMAIL = 'onlydwarfsbookings@gmail.com';
+    // SHA-256 of the owner and manager addresses, so the page source doesn't list them
+    const STAFF = [
+      'd06adae7034ff237a4c0996f9b0ab2d75d59ff4b4ebaeb5cdb0d424b59ab4c3f',
+      'e9f19fcbc02e204b915200f9f6b1c28f34bbd5bfa9494990e8ebb51537133df4',
+      'ae6edd11478fe01661ce03d6fcbe3ddcea392aa9e1ccdd0c6ff4cc2cae2c9e07',
+    ];
 
     const ACT_TYPES = [
       'Oompa Loompa', 'Christmas Elf', 'Leprechaun', 'Mini Elvis',
@@ -245,7 +248,7 @@
 
         // Owner and manager sign-in: the backend checks the password, this page never holds it
         const em = email.trim().toLowerCase();
-        if (em === MANAGER_EMAIL || em === ADMIN_EMAIL || em === ADMIN_FULL) {
+        if (STAFF.includes(await sha256(em))) {
           try {
             const res = await fetch(`${CRM_URL}?action=checkAdmin&adminKey=${encodeURIComponent(pw)}`).then(r => r.json());
             if (res && res.role) {
